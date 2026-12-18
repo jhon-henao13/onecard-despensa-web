@@ -1,10 +1,8 @@
-// src/components/FuelHeroSection.jsx
+// src/components/Hero.jsx
 import React from 'react';
 import { motion } from 'framer-motion';
 
-import cardGreen from '../assets/hero-right/card-green.webp';
-import cardRed from '../assets/hero-right/card-red.webp';
-import cardBlack from '../assets/card-black.webp';
+import cardBlue from '../assets/hero-right/card-blue.webp';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -24,46 +22,71 @@ const itemVariants = {
 };
 
 const HIGHLIGHTS = [
-  'Modelo tradicional o bajo demanda',
-  'Control total del consumo',
-  'Red abierta a nivel nacional',
+  'Control de saldos y movimientos en tiempo real',
+  'Dispersión ágil y sin procesos manuales',
+  'Atención 24/7 sin menús ni esperas',
 ];
 
 const METRICS = [
-  { value: '100%', label: 'Deducible' },
-  { value: 'SAT', label: 'Autorizada' },
+  { value: '900K+', label: 'Establecimientos' },
+  { value: 'SAT', label: 'Certificada' },
   { value: '24/7', label: 'Dispersión' },
-  { value: '1 CFDI', label: 'Mensual' },
+  { value: '53%', label: 'Deducible' },
 ];
 
-const FuelHeroSection = ({ onOpenModal, onScrollToCalculator }) => {
-  const handleQuoteClick = () => {
-    if (onScrollToCalculator) {
-      onScrollToCalculator();
-    } else if (onOpenModal) {
+const Hero = ({ onOpenModal, onScrollToBenefits }) => {
+  const handleDemoClick = () => {
+    if (typeof onOpenModal === 'function') {
       onOpenModal('');
     }
   };
 
-  const handleDemoClick = () => {
-    if (onOpenModal) {
+  const handleBenefitsClick = () => {
+    if (typeof onScrollToBenefits === 'function') {
+      onScrollToBenefits();
+      return;
+    }
+
+    const target = document.getElementById('beneficios');
+    if (target) {
+      const navbarOffset = 92;
+      const startY = window.scrollY;
+      const targetY =
+        target.getBoundingClientRect().top + window.scrollY - navbarOffset;
+      const distance = targetY - startY;
+      const duration = Math.min(900, Math.max(450, Math.abs(distance) * 0.25));
+      let startTime = null;
+
+      const easeInOutCubic = (t) =>
+        t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+      const step = (timestamp) => {
+        if (!startTime) startTime = timestamp;
+        const elapsed = timestamp - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        window.scrollTo(0, startY + distance * easeInOutCubic(progress));
+        if (progress < 1) window.requestAnimationFrame(step);
+      };
+
+      window.requestAnimationFrame(step);
+    } else if (typeof onOpenModal === 'function') {
       onOpenModal('');
     }
   };
 
   return (
     <section
-      aria-label="Control de combustible empresarial"
+      aria-label="Vales de despensa empresariales"
       className="relative w-full overflow-hidden bg-gradient-to-br from-[#F4F8FB] via-[#EAF3FA] to-[#DCECF7] pt-28 pb-16 lg:pt-32 lg:pb-24"
     >
-      {/* Halo decorativo sutil con los tonos de marca */}
+      {/* Halos decorativos con la paleta One Card */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 h-[420px] w-[420px] rounded-full bg-onecard-sky/10 blur-3xl"
+        className="pointer-events-none absolute -top-24 right-0 h-[440px] w-[440px] rounded-full bg-onecard-sky/15 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-1/4 h-[280px] w-[280px] rounded-full bg-onecard-blue/10 blur-3xl"
+        className="pointer-events-none absolute bottom-0 left-1/4 h-[300px] w-[300px] rounded-full bg-onecard-blue/10 blur-3xl"
       />
 
       <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 md:px-12 lg:grid-cols-12 lg:gap-8">
@@ -78,9 +101,9 @@ const FuelHeroSection = ({ onOpenModal, onScrollToCalculator }) => {
             variants={itemVariants}
             className="text-4xl font-extrabold tracking-tight text-onecard-dark sm:text-5xl lg:text-[3.35rem] lg:leading-[1.12]"
           >
-            Controla el combustible{' '}
+            Vales de despensa con{' '}
             <span className="mt-1 block bg-gradient-to-r from-onecard-blue via-onecard-sky to-onecard-accent bg-clip-text text-transparent">
-              de tu empresa, a tu manera
+              control total y soporte real 24/7
             </span>
           </motion.h1>
 
@@ -88,11 +111,12 @@ const FuelHeroSection = ({ onOpenModal, onScrollToCalculator }) => {
             variants={itemVariants}
             className="max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg"
           >
-            Desde fondeo tradicional masivo hasta consumo bajo demanda, adapta
-            la operación a tu negocio con control total y sin fricciones.
+            Administra, dispersa y da seguimiento a tu prestación de despensa en
+            minutos, con una plataforma simple y un equipo que sí te responde
+            cuando lo necesitas.
           </motion.p>
 
-          {/* Lista de beneficios con checkmarks */}
+          {/* Lista de beneficios */}
           <motion.ul variants={itemVariants} className="space-y-2.5 pt-1">
             {HIGHLIGHTS.map((text) => (
               <li
@@ -126,18 +150,18 @@ const FuelHeroSection = ({ onOpenModal, onScrollToCalculator }) => {
           >
             <button
               type="button"
-              onClick={handleQuoteClick}
-              className="group inline-flex items-center justify-center rounded-3xl bg-gradient-to-r from-onecard-blue to-onecard-sky px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-onecard-sky/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-onecard-sky/35 active:translate-y-0 sm:text-base"
+              onClick={handleDemoClick}
+              className="group inline-flex cursor-pointer items-center justify-center rounded-3xl bg-gradient-to-r from-onecard-blue to-onecard-sky px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-onecard-sky/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-onecard-sky/35 active:translate-y-0 sm:text-base"
             >
-              Solicita una propuesta para tu flotilla
+              Agendar una demo
             </button>
 
             <button
               type="button"
-              onClick={handleDemoClick}
-              className="group inline-flex items-center justify-center gap-2 rounded-3xl border border-onecard-sky/40 bg-white/80 px-6 py-3.5 text-sm font-semibold text-onecard-blue backdrop-blur-sm transition-all duration-300 hover:border-onecard-sky hover:bg-white sm:text-base"
+              onClick={handleBenefitsClick}
+              className="group inline-flex cursor-pointer items-center justify-center gap-2 rounded-3xl border border-onecard-sky/40 bg-white/85 px-6 py-3.5 text-sm font-semibold text-onecard-blue backdrop-blur-sm transition-all duration-300 hover:border-onecard-sky hover:bg-white sm:text-base"
             >
-              <span>Agenda una demo</span>
+              <span>Ver beneficios</span>
               <span className="transition-transform duration-300 group-hover:translate-x-1">
                 →
               </span>
@@ -165,90 +189,51 @@ const FuelHeroSection = ({ onOpenModal, onScrollToCalculator }) => {
           </motion.div>
         </motion.div>
 
-        {/* Columna Derecha: Composición Escalonada de las 3 Tarjetas */}
+        {/* Columna Derecha: Tarjeta Azul Despensa con Levitación y Resplandor */}
         <div className="relative flex h-[380px] w-full items-center justify-center select-none sm:h-[440px] lg:col-span-5 lg:h-[490px]">
-          <div className="relative h-full w-full max-w-[440px]">
-            {/* 1. Tarjeta Verde (Fondo Derecha) */}
-            <motion.img
-              src={cardGreen}
-              alt="Tarjeta One Card Combustible Gasolina"
-              initial={{ opacity: 0, x: 40, y: 24, rotate: 4 }}
-              animate={{
-                opacity: 1,
-                x: 0,
-                y: [0, -8, 0],
-                rotate: 3,
-              }}
-              transition={{
-                opacity: { duration: 0.7, delay: 0.35 },
-                x: { duration: 0.7, delay: 0.35 },
-                y: {
-                  duration: 5.2,
-                  repeat: Infinity,
-                  repeatType: 'reverse',
-                  ease: 'easeInOut',
-                  delay: 0.8,
-                },
-              }}
-              whileHover={{ y: -14, scale: 1.03, zIndex: 35 }}
-              className="absolute right-[2%] top-[24%] z-10 w-[52%] cursor-pointer rounded-2xl object-contain shadow-xl transition-shadow duration-300 hover:shadow-2xl"
-            />
+          {/* Aura radial detrás de la tarjeta */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute h-72 w-72 rounded-full bg-onecard-sky/60 blur-3xl sm:h-80 sm:w-80"
+          />
 
-            {/* 2. Tarjeta Negra (Centro) */}
-            <motion.img
-              src={cardBlack}
-              alt="Tarjeta One Card Combustible Diésel"
-              initial={{ opacity: 0, x: 25, y: 12, rotate: 2 }}
-              animate={{
-                opacity: 1,
-                x: 0,
-                y: [0, -10, 0],
-                rotate: 1.5,
-              }}
-              transition={{
-                opacity: { duration: 0.7, delay: 0.2 },
-                x: { duration: 0.7, delay: 0.2 },
-                y: {
-                  duration: 4.6,
-                  repeat: Infinity,
-                  repeatType: 'reverse',
-                  ease: 'easeInOut',
-                  delay: 0.4,
-                },
-              }}
-              whileHover={{ y: -16, scale: 1.04, zIndex: 35 }}
-              className="absolute left-[27%] top-[12%] z-20 w-[53%] cursor-pointer rounded-2xl object-contain shadow-2xl transition-shadow duration-300 hover:shadow-2xl"
+          <motion.div
+            initial={{ opacity: 0, y: 28, scale: 0.94, rotate: -2 }}
+            animate={{
+              opacity: 1,
+              y: [0, -12, 0],
+              scale: 1,
+              rotate: [-1.5, 1.5, -1.5],
+            }}
+            transition={{
+              opacity: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
+              scale: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
+              y: {
+                duration: 5.2,
+                repeat: Infinity,
+                repeatType: 'reverse',
+                ease: 'easeInOut',
+              },
+              rotate: {
+                duration: 7.5,
+                repeat: Infinity,
+                repeatType: 'reverse',
+                ease: 'easeInOut',
+              },
+            }}
+            whileHover={{ scale: 1.04, y: -16 }}
+            className="relative z-10 w-[245px] cursor-pointer sm:w-[285px] lg:w-[310px]"
+          >
+            <img
+              src={cardBlue}
+              alt="Tarjeta One Card Vales de Despensa"
+              className="h-auto w-full rounded-3xl object-contain  transition-shadow duration-300 hover:shadow-[0_34px_85px_-35px_rgba(0,151,218,0.45)]"
             />
-
-            {/* 3. Tarjeta Roja (Frente Izquierda) */}
-            <motion.img
-              src={cardRed}
-              alt="Tarjeta One Card Combustible Premium"
-              initial={{ opacity: 0, x: -25, y: 10, rotate: -2 }}
-              animate={{
-                opacity: 1,
-                x: 0,
-                y: [0, -12, 0],
-                rotate: -1,
-              }}
-              transition={{
-                opacity: { duration: 0.7, delay: 0.05 },
-                x: { duration: 0.7, delay: 0.05 },
-                y: {
-                  duration: 4.2,
-                  repeat: Infinity,
-                  repeatType: 'reverse',
-                  ease: 'easeInOut',
-                },
-              }}
-              whileHover={{ y: -18, scale: 1.05, zIndex: 35 }}
-              className="absolute left-[3%] top-[2%] z-30 w-[54%] cursor-pointer rounded-2xl object-contain shadow-[0_24px_50px_-12px_rgba(0,37,62,0.35)] transition-shadow duration-300 hover:shadow-[0_28px_60px_-12px_rgba(0,151,218,0.4)]"
-            />
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
   );
 };
 
-export default FuelHeroSection;
+export default Hero;
