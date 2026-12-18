@@ -4,8 +4,10 @@ import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Solutions from './components/Solutions';
+import ProblemSection from './components/ProblemSection';
 import ComparisonTable from './components/ComparisonTable';
 import AppShowcase from './components/AppShowcase';
+import DifferentiatorsSection from './components/DifferentiatorsSection';
 import SavingsCalculator from './components/SavingsCalculator';
 import ImplementationProcess from './components/ImplementationProcess';
 import TestimonialsMarquee from './components/TestimonialsMarquee';
@@ -67,8 +69,10 @@ function App() {
             <Navbar onOpenModal={() => scrollToContactForm()} />
             <Hero onOpenModal={scrollToContactForm} />
             <Solutions onOpenModal={() => scrollToContactForm()} />
+            <ProblemSection />
             <ComparisonTable onOpenModal={() => scrollToContactForm()} />
             <AppShowcase onOpenModal={() => scrollToContactForm()} />
+            <DifferentiatorsSection />
             <SavingsCalculator onOpenModal={() => scrollToContactForm()} />
             <ImplementationProcess onOpenModal={() => scrollToContactForm()} />
             <TestimonialsMarquee />

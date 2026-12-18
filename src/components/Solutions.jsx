@@ -3,9 +3,9 @@ import React from 'react';
 import { motion } from 'framer-motion';
 
 // Importación de imágenes requeridas
-import cardGreen from '../assets/hero-right/card-green.webp';
-import cardRed from '../assets/hero-right/card-red.webp';
-import cardBlack from '../assets/card-black.webp';
+// import cardGreen from '../assets/hero-right/card-green.webp';
+// import cardRed from '../assets/hero-right/card-red.webp';
+// import cardBlack from '../assets/card-black.webp';
 import cardBlue from '../assets/hero-right/card-blue.webp';
 import cardBlueBack from '../assets/card-blue-back.webp';
 
@@ -28,8 +28,8 @@ const Solutions = ({ onOpenModal }) => {
   return (
     <section className="bg-white text-slate-800 py-20 lg:py-28 px-6 md:px-12 relative overflow-hidden">
       <div className="max-w-7xl mx-auto space-y-20 lg:space-y-28">
-        
-        {/* Encabezado de la Sección */}
+
+        {/* ================= ENCABEZADO COMENTADO =================
         <motion.div 
           initial="hidden"
           whileInView="visible"
@@ -44,11 +44,11 @@ const Solutions = ({ onOpenModal }) => {
             Ya sea que busques optimizar la carga fiscal de tu nómina o tomar el control absoluto del consumo de gasolina de tu flotilla, tenemos el monedero perfecto.
           </p>
         </motion.div>
+        ================= FIN ENCABEZADO COMENTADO ================= */}
 
-        {/* ================= BLOQUE 1: COMBUSTIBLE ================= */}
+        {/* ================= BLOQUE 1: COMBUSTIBLE (COMENTADO) =================
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
-          {/* Izquierda: Tarjetas de Combustible + CTA */}
           <motion.div 
             initial="hidden"
             whileInView="visible"
@@ -56,7 +56,6 @@ const Solutions = ({ onOpenModal }) => {
             variants={fadeInUp}
             className="lg:col-span-6 flex flex-col items-center justify-center space-y-8"
           >
-            {/* Contenedor de las 3 tarjetas side-by-side */}
             <div className="flex items-center justify-center gap-1 sm:gap-2 w-full">
               {[
                 { img: cardGreen, alt: "Gasolina Magna" },
@@ -78,7 +77,6 @@ const Solutions = ({ onOpenModal }) => {
               ))}
             </div>
 
-            {/* Botón CTA Combustible */}
             <motion.button 
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
@@ -89,7 +87,6 @@ const Solutions = ({ onOpenModal }) => {
             </motion.button>
           </motion.div>
 
-          {/* Derecha: Puntos de Valor Combustible */}
           <motion.div 
             initial="hidden"
             whileInView="visible"
@@ -138,6 +135,7 @@ const Solutions = ({ onOpenModal }) => {
           </motion.div>
 
         </div>
+        ================= FIN BLOQUE 1: COMBUSTIBLE ================= */}
 
         {/* ================= BLOQUE 2: DESPENSA ================= */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-center pt-2">
