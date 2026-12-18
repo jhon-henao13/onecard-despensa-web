@@ -9,7 +9,7 @@ export default {
     extend: {
       colors: {
         'onecard-dark': '#00253E', // Azul oscuro profundo del fondo
-        'onecard-blue': '#005C94', // Azul medio de la marca
+        'onecard-blue': '#023a5c', // Azul medio de la marca
         'onecard-sky': '#0097DA',  // Azul cielo brillante de los acentos
         'onecard-accent': '#00b7eb' // Verde azulado/teal acento premium
       },
