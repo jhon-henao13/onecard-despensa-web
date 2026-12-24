@@ -1,15 +1,15 @@
 // src/components/AppShowcase.jsx
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import gifAdmin from '../assets/gif-videodemo-admin.mp4';
 import gifUsuarios from '../assets/gif-videodemo-usuarios.mp4';
 
-// Datos para la App de Administradores
+// Datos para la App de Administradores (Despensa)
 const ADMIN_FEATURES = [
   {
     id: 'dispersion',
     title: 'Dispersión 24/7',
-    description: 'Asigna y gestiona fondos a cualquier tarjeta en tiempo real, sin importar el día ni la hora.',
+    description: 'Asigna y gestiona fondos de despensa en tiempo real, sin importar el día ni la hora.',
     icon: '⚡',
     mediaUrl: gifAdmin,
     color: '#0097DA'
@@ -17,7 +17,7 @@ const ADMIN_FEATURES = [
   {
     id: 'control',
     title: 'Control Total',
-    description: 'Establece límites de gasto por vehículo, tarjeta, tipo de combustible o días de la semana.',
+    description: 'Define montos individuales o por grupo, y programa dispersiones quincenales o mensuales.',
     icon: '🛡️',
     mediaUrl: gifAdmin,
     color: '#005C94'
@@ -25,27 +25,27 @@ const ADMIN_FEATURES = [
   {
     id: 'conciliacion',
     title: 'Conciliación Automática',
-    description: 'Olvídate de facturas perdidas. Descarga reportes fiscales consolidados en un par de clics.',
+    description: 'Consulta y descarga reportes de dispersión y movimientos en un par de clics.',
     icon: '📊',
     mediaUrl: gifAdmin,
     color: '#00b7eb'
   },
   {
-    id: 'geolocalizacion',
-    title: 'Geolocalización de Cargas',
-    description: 'Visualiza en el mapa dónde y cuándo se realizó cada transacción.',
-    icon: '📍',
+    id: 'gestion-tarjetas',
+    title: 'Gestión de Tarjetas',
+    description: 'Administra altas, bloqueos y reposiciones de tarjetas de tus colaboradores desde el portal.',
+    icon: '💳',
     mediaUrl: gifAdmin,
     color: '#00253E'
   }
 ];
 
-// Datos para la App de Colaboradores
-const DRIVER_FEATURES = [
+// Datos para la App de Colaboradores (Despensa)
+const COLLABORATOR_FEATURES = [
   {
     id: 'consultas',
     title: 'Consulta de Saldo y Movimientos',
-    description: 'Revisa tu saldo disponible e historial de transacciones al instante desde la app.',
+    description: 'Revisa tu saldo disponible e historial de compras al instante desde la app.',
     icon: '📲',
     mediaUrl: gifUsuarios,
     color: '#10B981'
@@ -59,17 +59,17 @@ const DRIVER_FEATURES = [
     color: '#059669'
   },
   {
-    id: 'mapa',
-    title: 'Red de Estaciones Cercanas',
-    description: 'Encuentra gasolineras y comercios afiliados cerca de tu ubicación actual.',
-    icon: '🗺️',
+    id: 'comercios',
+    title: 'Red de Comercios Afiliados',
+    description: 'Encuentra supermercados, tiendas de conveniencia y comercios afiliados cerca de ti.',
+    icon: '🛒',
     mediaUrl: gifUsuarios,
     color: '#047857'
   },
   {
     id: 'soporte',
     title: 'Atención Directa',
-    description: 'Soporte y asistencia en carretera directo desde el menú de la aplicación.',
+    description: 'Recibe ayuda y soporte directo desde el menú de la aplicación.',
     icon: '💬',
     mediaUrl: gifUsuarios,
     color: '#065F46'
@@ -78,10 +78,10 @@ const DRIVER_FEATURES = [
 
 const AppShowcase = () => {
   const [adminIndex, setAdminIndex] = useState(0);
-  const [driverIndex, setDriverIndex] = useState(0);
+  const [collaboratorIndex, setCollaboratorIndex] = useState(0);
 
   const currentAdmin = ADMIN_FEATURES[adminIndex];
-  const currentDriver = DRIVER_FEATURES[driverIndex];
+  const currentCollaborator = COLLABORATOR_FEATURES[collaboratorIndex];
 
   // Intervalos de rotación automática
   useEffect(() => {
@@ -89,13 +89,13 @@ const AppShowcase = () => {
       setAdminIndex((prev) => (prev + 1) % ADMIN_FEATURES.length);
     }, 4500);
 
-    const driverTimer = setInterval(() => {
-      setDriverIndex((prev) => (prev + 1) % DRIVER_FEATURES.length);
+    const collaboratorTimer = setInterval(() => {
+      setCollaboratorIndex((prev) => (prev + 1) % COLLABORATOR_FEATURES.length);
     }, 5000);
 
     return () => {
       clearInterval(adminTimer);
-      clearInterval(driverTimer);
+      clearInterval(collaboratorTimer);
     };
   }, []);
 
@@ -117,7 +117,7 @@ const AppShowcase = () => {
           className="text-center max-w-4xl mx-auto space-y-4"
         >
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#005C94] tracking-tight !leading-[1.3]">
-            Control financiero, <br className="hidden sm:inline"/>
+            Control de beneficios, <br className="hidden sm:inline"/>
             literalmente en la palma de tu mano.
           </h2>
           <p className="text-slate-800 text-base sm:text-lg font-medium max-w-3xl mx-auto">
@@ -132,7 +132,7 @@ const AppShowcase = () => {
           <div className="flex flex-col items-center space-y-8 bg-white p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-100">
             <div className="text-center">
               <span className="bg-sky-100 text-[#0097DA] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                Para el Equipo Financiero
+                Para el Equipo Financiero y RH
               </span>
               <h3 className="text-2xl font-bold text-slate-900 mt-2">Administradores</h3>
             </div>
@@ -150,7 +150,7 @@ const AppShowcase = () => {
               <div className="relative w-full h-full bg-black rounded-[2.2rem] overflow-hidden flex items-center justify-center pt-2">
                 <div className="w-full h-full flex items-center justify-center p-1">
                   <video
-                    src={gifAdmin}
+                    src={currentAdmin.mediaUrl}
                     autoPlay
                     loop
                     muted
@@ -189,13 +189,13 @@ const AppShowcase = () => {
 
           </div>
 
-          {/* ==== SECCIÓN DERECHA: COLABORADORES Y CHOFERES ==== */}
+          {/* ==== SECCIÓN DERECHA: COLABORADORES ==== */}
           <div className="flex flex-col items-center space-y-8 bg-white p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-100">
             <div className="text-center">
               <span className="bg-emerald-100 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                Para el Personal en Ruta
+                Para tu Equipo
               </span>
-              <h3 className="text-2xl font-bold text-slate-900 mt-2">Colaboradores y choferes</h3>
+              <h3 className="text-2xl font-bold text-slate-900 mt-2">Colaboradores</h3>
             </div>
 
             {/* Mockup iPhone vectorial */}
@@ -212,7 +212,7 @@ const AppShowcase = () => {
                 
                 <div className="w-full h-full flex items-center justify-center p-1">
                   <video
-                    src={gifUsuarios}
+                    src={currentCollaborator.mediaUrl}
                     autoPlay
                     loop
                     muted
@@ -226,23 +226,23 @@ const AppShowcase = () => {
 
             {/* Selector interactivo de viñetas */}
             <div className="w-full space-y-2 pt-2">
-              {DRIVER_FEATURES.map((feat, idx) => (
+              {COLLABORATOR_FEATURES.map((feat, idx) => (
                 <button
                   key={feat.id}
-                  onClick={() => setDriverIndex(idx)}
+                  onClick={() => setCollaboratorIndex(idx)}
                   className={`w-full p-3.5 rounded-xl text-left transition-all flex items-center justify-between border cursor-pointer ${
-                    driverIndex === idx 
+                    collaboratorIndex === idx 
                       ? 'bg-emerald-50 border-emerald-500 shadow-sm' 
                       : 'bg-slate-50 border-transparent hover:bg-slate-100'
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <span className="text-lg">{feat.icon}</span>
-                    <span className={`text-sm font-semibold ${driverIndex === idx ? 'text-emerald-700' : 'text-slate-700'}`}>
+                    <span className={`text-sm font-semibold ${collaboratorIndex === idx ? 'text-emerald-700' : 'text-slate-700'}`}>
                       {feat.title}
                     </span>
                   </div>
-                  {driverIndex === idx && (
+                  {collaboratorIndex === idx && (
                     <motion.div layoutId="activeDotDriver" className="w-2 h-2 rounded-full bg-emerald-600" />
                   )}
                 </button>
